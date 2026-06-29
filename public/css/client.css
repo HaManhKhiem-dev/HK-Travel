@@ -1,27 +1,28 @@
-/* CMC TRAVEL - FULL DESIGN SYSTEM 2026 */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lexend:wght@400;600;700&display=swap');
+/* HK-TRAVEL - FULL DESIGN SYSTEM 2026 */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap');
 
 :root {
     /* Brand Colors */
-    --primary: #003580;
-    --primary-light: #0056b3;
-    --secondary: #febb02;
-    --accent: #ff5a5f;
-    --dark: #1a1a1a;
-    --light: #f4f7fa;
+    --primary: #0a1128; /* Obsidian Midnight Navy */
+    --primary-light: #1d4ed8; /* Modern Blue */
+    --secondary: #d4af37; /* Warm Champagne Gold */
+    --lagoon: #00b4d8; /* Fresh Lagoon Teal (Youthful Resort) */
+    --accent: #e11d48; /* Crimson Accent */
+    --dark: #0f172a; /* Slate 900 */
+    --light: #f8fafc; /* Slate 50 */
     --white: #ffffff;
     
     /* Functional Colors */
-    --text-main: #2d3436;
-    --text-muted: #636e72;
-    --border-color: rgba(0, 0, 0, 0.08);
+    --text-main: #1e293b; /* Slate 800 */
+    --text-muted: #64748b; /* Slate 500 */
+    --border-color: rgba(15, 23, 42, 0.08);
 
     /* Effects & Glassmorphism */
-    --glass-bg: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(255, 255, 255, 0.3);
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
-    --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.12);
-    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --glass-bg: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --shadow-soft: 0 10px 30px rgba(10, 17, 40, 0.03);
+    --shadow-heavy: 0 20px 40px rgba(10, 17, 40, 0.06);
+    --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* 1. NỀN TẢNG CHUNG */
@@ -356,13 +357,13 @@ h1, h2, h3, .navbar-brand {
 .swiper-pagination-bullet-active {
     background: var(--secondary) !important;
 }
-/* --- CMC TRAVEL - PREDIUM SYSTEM --- */
+/* --- HK-TRAVEL - PREMIUM SYSTEM --- */
 :root {
-    --primary: #002d62;      /* Navy đậm giúp text rõ nét ✅ */
-    --secondary: #c5a059;    /* Vàng cát sang trọng cho "Ước mơ" ✅ */
+    --primary: #0a1128;      /* Navy đậm giúp text rõ nét */
+    --secondary: #d4af37;    /* Vàng cát sang trọng */
     --white: #ffffff;
     --glass-bg: rgba(255, 255, 255, 0.15); 
-    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* HERO SECTION */
@@ -470,7 +471,7 @@ h1, h2, h3, .navbar-brand {
 .avatar-circle {
     width: 35px;
     height: 35px;
-    background-color: #002d62; /* Màu navy của CMC Travel */
+    background-color: var(--primary); /* Màu navy của HK-Travel */
     color: white;
     border-radius: 50%;
     display: flex;
@@ -734,4 +735,232 @@ h1, h2, h3, .navbar-brand {
 .megamenu::-webkit-scrollbar-thumb {
     background-color: #ddd;
     border-radius: 10px;
+}
+
+/* --- EXTRA STYLE FOR HOTEL CARD & ANIMATIONS --- */
+.hotel-card-premium {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 20px !important;
+    background: var(--white);
+    transition: var(--transition);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.shadow-hover {
+    transition: var(--transition);
+}
+
+.shadow-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-heavy) !important;
+    border-color: var(--secondary) !important;
+}
+
+.transition-scale {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hotel-card-premium:hover .transition-scale {
+    transform: scale(1.08);
+}
+
+/* --- BRAND LUXURY STYLING --- */
+.brand-luxury {
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.brand-logo-svg {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.2));
+    transition: var(--transition);
+}
+
+.brand-logo-svg .logo-circle {
+    stroke: var(--secondary);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+    animation: spinSlow 25s linear infinite;
+    transform-origin: center;
+}
+
+.brand-logo-svg .logo-star {
+    stroke: var(--secondary);
+    stroke-width: 2;
+    transition: var(--transition);
+}
+
+.brand-logo-svg .logo-inner-star {
+    fill: var(--secondary);
+    stroke: none;
+}
+
+.brand-luxury:hover .brand-logo-svg {
+    transform: rotate(45deg) scale(1.08);
+}
+
+.brand-text {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.brand-hk {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.brand-separator {
+    width: 1px;
+    height: 20px;
+    background: rgba(10, 17, 40, 0.15);
+    margin: 0 12px;
+    transform: rotate(15deg);
+    transition: var(--transition);
+}
+
+.brand-travel {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 28px;
+    background: linear-gradient(135deg, var(--secondary) 20%, var(--lagoon) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+    position: relative;
+    text-transform: none; /* Giữ nguyên dạng chữ hoa thường lả lướt */
+}
+
+@keyframes spinSlow {
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   GLASSMORPHISM SEARCH PANEL & CUSTOM FLATPICKR STYLE
+   ============================================================ */
+.search-wrapper.glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 50px rgba(10, 17, 40, 0.08);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-top: -60px; /* Đè nhẹ lên banner lớn */
+    position: relative;
+    z-index: 105;
+}
+.search-wrapper h5 {
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+.search-input-group {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 16px;
+    padding: 0.4rem 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.search-input-group:focus-within {
+    border-color: var(--lagoon);
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.15);
+}
+.search-input-group .form-control,
+.search-input-group .form-select {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.5rem 0.5rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background: transparent;
+}
+.search-input-group .form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+.search-input-group i {
+    font-size: 1.1rem;
+    color: var(--lagoon);
+    width: 24px;
+    text-align: center;
+}
+.search-wrapper .btn-search {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--lagoon) 100%);
+    border: none;
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 16px;
+    padding: 1rem 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 180, 216, 0.2);
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.search-wrapper .btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px rgba(0, 180, 216, 0.3);
+    filter: brightness(1.05);
+}
+
+/* Custom Flatpickr Luxury Style */
+.flatpickr-calendar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 15px 35px rgba(10, 17, 40, 0.15) !important;
+    border-radius: 16px !important;
+    font-family: 'Inter', sans-serif;
+    padding: 10px;
+}
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange,
+.flatpickr-day.selected.inRange, .flatpickr-day.startRange.inRange, .flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus, .flatpickr-day.startRange:focus, .flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover, .flatpickr-day.startRange:hover, .flatpickr-day.endRange:hover {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--lagoon) 100%) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+}
+.flatpickr-day.inRange {
+    background: rgba(0, 180, 216, 0.08) !important;
+    box-shadow: none !important;
+}
+.flatpickr-months .flatpickr-month {
+    color: var(--primary) !important;
+}
+.flatpickr-current-month .numInputWrapper span.arrowUp:after {
+    border-bottom-color: var(--primary) !important;
+}
+.flatpickr-current-month .numInputWrapper span.arrowDown:after {
+    border-top-color: var(--primary) !important;
+}
+.flatpickr-monthDropdown-months {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+.flatpickr-weekday {
+    color: var(--text-muted) !important;
+    font-weight: 500;
 }

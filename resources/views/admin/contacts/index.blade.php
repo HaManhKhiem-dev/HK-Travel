@@ -7,7 +7,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h2 class="fw-bold mb-1"><i class="fas fa-envelope-open-text me-2 text-primary"></i>Tin nhắn liên hệ</h2>
-            <p class="text-muted small mb-0">Quản lý các phản hồi và yêu cầu hỗ trợ từ khách hàng của CMC Travel.</p>
+            <p class="text-muted small mb-0">Quản lý các phản hồi và yêu cầu hỗ trợ từ khách hàng của HK-Travel.</p>
         </div>
     </div>
 

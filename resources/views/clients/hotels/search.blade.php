@@ -75,7 +75,7 @@
                             <div class="position-relative overflow-hidden" style="height: 180px;">
                                 <img src="{{ \Str::startsWith($representativeRoom->image ?? '', 'http') ? $representativeRoom->image : asset('storage/' . ($representativeRoom->image ?? 'default.jpg')) }}" 
                                      class="w-100 h-100 object-fit-cover transition-scale"
-                                     onerror="this.src='https://placehold.co/600x400?text=CMC+Travel'">
+                                     onerror="this.src='https://placehold.co/600x400?text=HK-Travel'">
                             </div>
 
                             <div class="p-4">

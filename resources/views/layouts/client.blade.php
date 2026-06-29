@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CMC Travel - @yield('title')</title>
+    <title>HK-Travel - @yield('title')</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <link rel="stylesheet" href="{{ asset('css/client.css') }}">
@@ -17,9 +18,12 @@
 <body>
     <div id="global-loader" class="luxury-loader">
     <div class="loader-content">
-        <div class="logo-wrapper mb-4">
-            <i class="fas fa-paper-plane loader-icon"></i>
-            <h1 class="brand-name">CMC <span>Travel</span></h1>
+        <div class="logo-wrapper mb-4 text-center d-flex flex-column align-items-center justify-content-center">
+            <img src="{{ asset('images/logo.png') }}?v=3" alt="HK-Travel" class="mb-3" style="height: 80px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.25)); animation: floatAnim 3s ease-in-out infinite;">
+            <div class="brand-text justify-content-center">
+                <span class="brand-hk" style="font-size: 32px; color: var(--primary);">HK</span>
+                <span class="brand-travel ms-2" style="font-size: 34px;">Travel</span>
+            </div>
         </div>
         <div class="loading-bar-container">
             <div class="loading-bar"></div>
@@ -29,8 +33,12 @@
 </div>
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="/">
-                <i class="fas fa-paper-plane me-2"></i>CMC <span>Travel</span>
+            <a class="navbar-brand brand-luxury" href="/">
+                <img src="{{ asset('images/logo.png') }}?v=3" alt="HK-Travel" class="me-2" style="height: 42px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 180, 216, 0.25)); transition: var(--transition);">
+                <div class="brand-text">
+                    <span class="brand-hk">HK</span>
+                    <span class="brand-travel ms-1">Travel</span>
+                </div>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
                 <span class="navbar-toggler-icon"></span>
@@ -71,7 +79,7 @@
         </div>
         
         <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
-            <span class="small text-muted italic">Khám phá hệ thống khách sạn của CMC Travel</span>
+            <span class="small text-muted italic">Khám phá hệ thống khách sạn của HK-Travel</span>
            <a href="{{ route('hotels.index') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Xem tất cả</a>
         </div>
     </div>
@@ -106,8 +114,12 @@
         {{-- Nếu đã đăng nhập: Hiển thị Dropdown cá nhân --}}
         <li class="nav-item dropdown ms-lg-3">
             <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
-                <div class="avatar-circle me-2">
-                    {{ substr(Auth::user()->name, 0, 1) }}
+                <div class="avatar-circle me-2 overflow-hidden d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background: var(--primary); color: #fff; border-radius: 50%; font-weight: 700;">
+                    @if(Auth::user()->avatar)
+                        <img src="{{ asset('storage/' . Auth::user()->avatar) }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    @else
+                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                    @endif
                 </div>
                 <span>{{ Auth::user()->name }}</span>
             </a>
@@ -116,6 +128,7 @@
                     <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}"><i class="fas fa-chart-line me-2"></i>Quản trị</a></li>
                 @endif
                 <li><a class="dropdown-item" href="{{ route('bookings.index') }}"><i class="fas fa-box me-2"></i>Đơn đặt phòng</a></li>
+                <li><a class="dropdown-item" href="{{ route('profile.index') }}"><i class="fas fa-user-circle me-2"></i>Hồ sơ cá nhân</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
                     {{-- Gọi route logout --}}
@@ -141,7 +154,13 @@
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-4">
-                <h4 class="text-white fw-bold mb-4">CMC <span class="text-secondary">Travel</span></h4>
+                <a class="brand-luxury mb-4 d-inline-flex align-items-center" href="/">
+                    <img src="{{ asset('images/logo.png') }}?v=3" alt="HK-Travel" class="me-2" style="height: 38px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.2));">
+                    <div class="brand-text">
+                        <span class="brand-hk text-white">HK</span>
+                        <span class="brand-travel ms-2">Travel</span>
+                    </div>
+                </a>
                 <p class="opacity-50 small mb-4">Hệ thống đặt phòng Resort & Hotel hàng đầu Việt Nam. Mang đến trải nghiệm nghỉ dưỡng 5 sao với giá thành hợp lý nhất.</p>
                 <div class="social-links d-flex gap-2">
                     <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -170,19 +189,21 @@
                 <ul class="list-unstyled opacity-75 small text-white">
                     <li class="mb-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> Tòa nhà Sun City, 13 Hai Bà Trưng, Hoàn Kiếm, Hà Nội</li>
                     <li class="mb-3"><i class="fas fa-phone-alt me-2 text-secondary"></i> 1800 6645 (Miễn phí)</li>
-                    <li class="mb-3"><i class="fas fa-envelope me-2 text-secondary"></i> contact@cmctravel.vn</li>
+                    <li class="mb-3"><i class="fas fa-envelope me-2 text-secondary"></i> contact@hktravel.vn</li>
                 </ul>
             </div>
         </div>
         <hr class="my-5 opacity-10">
         <div class="text-center opacity-50 pb-4 small">
-            &copy; 2026 CMC Travel. All rights reserved. Designed by Thvnh.
+            &copy; 2026 HK-Travel. All rights reserved. Designed by Thvnh.
         </div>
     </div>
 </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/vn.js"></script>
     <script>
         AOS.init({ duration: 1000, once: true });
     </script>

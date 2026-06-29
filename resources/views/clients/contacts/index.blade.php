@@ -12,7 +12,7 @@
         <h6 class="text-gold fw-bold text-uppercase spacing-5 mb-3 animate__animated animate__fadeInDown" style="color: #f6d365;">Liên hệ</h6>
         <h1 class="display-3 fw-bold font-serif text-white mb-4 shadow-text">Chúng tôi luôn lắng nghe bạn</h1>
         <p class="text-light opacity-75 mx-auto fs-5" style="max-width: 700px; line-height: 1.6;">
-            Hãy để lại lời nhắn hoặc liên hệ trực tiếp với đội ngũ hỗ trợ của CMC Travel để bắt đầu hành trình nghỉ dưỡng của bạn.
+            Hãy để lại lời nhắn hoặc liên hệ trực tiếp với đội ngũ hỗ trợ của HK-Travel để bắt đầu hành trình nghỉ dưỡng của bạn.
         </p>
         <div class="mt-5 animate__animated animate__bounce animate__infinite">
             <a href="#contact-content" class="text-white opacity-50"><i class="fas fa-chevron-down fa-2x"></i></a>
@@ -44,11 +44,11 @@
                         <div class="icon-box me-3"><i class="fas fa-envelope"></i></div>
                         <div>
                             <h6 class="fw-bold mb-1">Email phản hồi</h6>
-                            <p class="text-muted small mb-0">contact@cmctravel.vn</p>
+                            <p class="text-muted small mb-0">contact@hktravel.vn</p>
                         </div>
                     </div>
                     <hr class="my-4 opacity-10">
-                    <h6 class="fw-bold mb-3">Kết nối với CMC Travel</h6>
+                    <h6 class="fw-bold mb-3">Kết nối với HK-Travel</h6>
                     <div class="social-pills d-flex gap-2">
                         <a href="#" class="btn-social"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="btn-social"><i class="fab fa-instagram"></i></a>

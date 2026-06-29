@@ -2,7 +2,7 @@
 
 @section('content')
 <style>
-    /* CMC TRAVEL - LUXURY SYSTEM CORE */
+    /* HK-TRAVEL - LUXURY SYSTEM CORE */
     :root {
         --dark-chic: #1a1a1a;
         --border-light: #f1f1f1;
@@ -151,7 +151,7 @@
         <div class="d-flex justify-content-between align-items-end mb-5">
             <div>
                 <h1 class="fw-bold mb-1 text-dark">Lịch sử giao dịch</h1>
-                <p class="text-muted mb-0">Quản lý những hành trình thượng lưu của bạn tại CMC Travel.</p>
+                <p class="text-muted mb-0">Quản lý những hành trình thượng lưu của bạn tại HK-Travel.</p>
             </div>
             <a href="{{ route('hotels.index') }}" class="btn btn-dark rounded-pill px-4 py-2 fw-bold shadow-sm">
                 ĐẶT PHÒNG MỚI

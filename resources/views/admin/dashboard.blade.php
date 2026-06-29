@@ -13,15 +13,16 @@
     </div>
 
     <div class="row g-4">
+        {{-- Card 1: Người dùng --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #4e73df !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #4e73df !important; box-shadow: 0 8px 25px rgba(78, 115, 223, 0.08) !important; transition: all 0.3s ease;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1" style="font-size: 0.8rem;">Người dùng</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($totalUsers) }}</div>
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">Tổng Người dùng</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($totalUsers) }}</div>
                         </div>
-                        <div class="bg-primary-subtle p-3 rounded-circle">
+                        <div class="p-3 rounded-4" style="background: rgba(78, 115, 223, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
                             <i class="fas fa-users text-primary fa-lg"></i>
                         </div>
                     </div>
@@ -29,31 +30,33 @@
             </div>
         </div>
 
+        {{-- Card 2: Doanh thu hôm nay (Gold Glow) --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #198754 !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #d4af37 !important; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15) !important; transition: all 0.3s ease;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1" style="font-size: 0.8rem;">Doanh thu hôm nay</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($revenueToday) }}đ</div>
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #b58105; letter-spacing: 0.5px;">Doanh thu hôm nay</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($revenueToday) }}đ</div>
                         </div>
-                        <div class="bg-success-subtle p-3 rounded-circle">
-                            <i class="fas fa-coins text-success fa-lg"></i>
+                        <div class="p-3 rounded-4" style="background: rgba(212, 175, 55, 0.12); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-coins text-warning fa-lg"></i>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        {{-- Card 3: Doanh thu tháng này (Lagoon Teal Glow) --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #0dcaf0 !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #00b4d8 !important; box-shadow: 0 8px 25px rgba(0, 180, 216, 0.15) !important; transition: all 0.3s ease;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1" style="font-size: 0.8rem;">Doanh thu tháng này</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($revenueThisMonth) }}đ</div>
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #0077b6; letter-spacing: 0.5px;">Doanh thu tháng này</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($revenueThisMonth) }}đ</div>
                         </div>
-                        <div class="bg-info-subtle p-3 rounded-circle">
+                        <div class="p-3 rounded-4" style="background: rgba(0, 180, 216, 0.12); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
                             <i class="fas fa-chart-column text-info fa-lg"></i>
                         </div>
                     </div>
@@ -61,16 +64,17 @@
             </div>
         </div>
 
+        {{-- Card 4: Tổng doanh thu --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #f6c23e !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #198754 !important; box-shadow: 0 8px 25px rgba(25, 135, 84, 0.08) !important; transition: all 0.3s ease;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1" style="font-size: 0.8rem;">Tổng doanh thu confirmed</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($confirmedRevenue) }}đ</div>
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1" style="font-size: 0.8rem; letter-spacing: 0.5px;">Tổng doanh thu (Duyệt)</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($confirmedRevenue) }}đ</div>
                         </div>
-                        <div class="bg-warning-subtle p-3 rounded-circle">
-                            <i class="fas fa-wallet text-warning fa-lg"></i>
+                        <div class="p-3 rounded-4" style="background: rgba(25, 135, 84, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-wallet text-success fa-lg"></i>
                         </div>
                     </div>
                 </div>
@@ -78,16 +82,17 @@
         </div>
     </div>
 
-    <div class="row g-4 mt-1">
+    <div class="row g-4 mt-2">
+        {{-- Card 5: Tổng số phòng --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #6f42c1 !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #6f42c1 !important; box-shadow: 0 8px 25px rgba(111, 66, 193, 0.08) !important;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #6f42c1;">Tổng số phòng</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($totalRooms) }}</div>
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #6f42c1; letter-spacing: 0.5px;">Tổng số phòng</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($totalRooms) }}</div>
                         </div>
-                        <div class="p-3 rounded-circle" style="background-color: rgba(111, 66, 193, 0.12);">
+                        <div class="p-3 rounded-4" style="background-color: rgba(111, 66, 193, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
                             <i class="fas fa-door-open fa-lg" style="color: #6f42c1;"></i>
                         </div>
                     </div>
@@ -95,15 +100,16 @@
             </div>
         </div>
 
+        {{-- Card 6: Doanh thu chờ xác nhận --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #fd7e14 !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #fd7e14 !important; box-shadow: 0 8px 25px rgba(253, 126, 20, 0.08) !important;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #fd7e14;">Doanh thu chờ xác nhận</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($pendingRevenue) }}đ</div>
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #fd7e14; letter-spacing: 0.5px;">Doanh thu tạm tính (Chờ)</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($pendingRevenue) }}đ</div>
                         </div>
-                        <div class="p-3 rounded-circle" style="background-color: rgba(253, 126, 20, 0.12);">
+                        <div class="p-3 rounded-4" style="background-color: rgba(253, 126, 20, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
                             <i class="fas fa-hourglass-half fa-lg" style="color: #fd7e14;"></i>
                         </div>
                     </div>
@@ -111,15 +117,16 @@
             </div>
         </div>
 
+        {{-- Card 7: Đơn đặt phòng --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #20c997 !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #20c997 !important; box-shadow: 0 8px 25px rgba(32, 201, 151, 0.08) !important;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #20c997;">Đơn đặt phòng</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($totalBookings) }}</div>
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #20c997; letter-spacing: 0.5px;">Tổng đơn đặt phòng</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($totalBookings) }}</div>
                         </div>
-                        <div class="p-3 rounded-circle" style="background-color: rgba(32, 201, 151, 0.12);">
+                        <div class="p-3 rounded-4" style="background-color: rgba(32, 201, 151, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
                             <i class="fas fa-calendar-check fa-lg" style="color: #20c997;"></i>
                         </div>
                     </div>
@@ -127,15 +134,16 @@
             </div>
         </div>
 
+        {{-- Card 8: Đơn đã xác nhận --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px; border-left: 5px solid #ffc107 !important;">
-                <div class="card-body">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px; border-left: 4px solid #ffc107 !important; box-shadow: 0 8px 25px rgba(255, 193, 7, 0.08) !important;">
+                <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #b58105;">Đơn đã xác nhận</div>
-                            <div class="h4 mb-0 fw-bold text-gray-800">{{ number_format($confirmedBookings) }}</div>
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="font-size: 0.8rem; color: #b58105; letter-spacing: 0.5px;">Đơn đã xác nhận</div>
+                            <div class="h3 mb-0 fw-bold text-dark">{{ number_format($confirmedBookings) }}</div>
                         </div>
-                        <div class="p-3 rounded-circle" style="background-color: rgba(255, 193, 7, 0.14);">
+                        <div class="p-3 rounded-4" style="background-color: rgba(255, 193, 7, 0.12); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
                             <i class="fas fa-check-circle fa-lg" style="color: #b58105;"></i>
                         </div>
                     </div>

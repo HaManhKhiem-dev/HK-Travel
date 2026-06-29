@@ -29,7 +29,7 @@
                 {{-- ẢNH --}}
                 <div class="col-md-4 text-center mb-4">
                     @if($room->image)
-                        <img src="{{ asset('storage/' . $room->image) }}"
+                        <img src="{{ Str::startsWith($room->image, ['http://', 'https://']) ? $room->image : asset('storage/' . $room->image) }}"
                              class="rounded shadow-sm"
                              style="width: 100%; max-width: 300px; object-fit: cover;">
                     @else
@@ -49,7 +49,7 @@
 
                     <div class="mb-2">
                         <span class="text-muted">Khách sạn:</span>
-                        <span class="fw-semibold">{{ $room->hotel_name }}</span>
+                        <span class="fw-semibold">{{ $room->hotel->name ?? 'N/A' }}</span>
                     </div>
 
                     <div class="mb-2">

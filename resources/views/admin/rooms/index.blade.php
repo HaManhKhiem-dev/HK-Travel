@@ -32,7 +32,7 @@
                     <tr>
                         <td class="ps-4">
                             <div class="room-img-container">
-                                <img src="{{ Str::startsWith($room->image, ['http://', 'https://']) ? $room->image : asset('storage/' . $room->image) }}" 
+                                <img src="{{ $room->image && Str::startsWith($room->image, ['http://', 'https://']) ? $room->image : ($room->image ? asset('storage/' . $room->image) : 'https://placehold.co/150x100?text=No+Image') }}" 
                                      alt="{{ $room->name }}"
                                      onerror="this.src='https://via.placeholder.com/150'">
                             </div>

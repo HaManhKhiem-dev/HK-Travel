@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -9,12 +9,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        #pjax-loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #00b4d8);
+            z-index: 9999;
+            width: 0;
+            opacity: 0;
+            transition: width 0.4s cubic-bezier(0.075, 0.82, 0.165, 1), opacity 0.2s;
+        }
+        #pjax-loading-bar.loading {
+            width: 75%;
+            opacity: 1;
+        }
+        #pjax-loading-bar.done {
+            width: 100%;
+            opacity: 1;
+            transition: width 0.2s ease, opacity 0.2s 0.2s;
+        }
+    </style>
 </head>
 <body>
+<div id="pjax-loading-bar"></div>
 
 <div class="sidebar" id="adminSidebar">
     <div class="sidebar-header">
-        <h4><i class="fas fa-shield-alt me-2"></i>CMC Travel</h4>
+        <a class="brand-luxury text-decoration-none" href="/">
+            <img src="{{ asset('images/logo.png') }}?v=3" alt="HK-Travel" class="me-2" style="height: 32px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.2));">
+            <div class="brand-text">
+                <span class="brand-hk text-white" style="font-size: 20px;">HK</span>
+                <span class="brand-travel ms-2" style="font-size: 21px;">Travel</span>
+            </div>
+        </a>
     </div>
     
     <ul class="nav-admin">
@@ -100,6 +129,105 @@
     function toggleMenu() {
         document.getElementById('adminSidebar').classList.toggle('show');
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const mainContent = document.querySelector('.content-body');
+        const loadingBar = document.getElementById('pjax-loading-bar');
+        
+        function startLoading() {
+            if (loadingBar) {
+                loadingBar.className = 'loading';
+            }
+        }
+        
+        function stopLoading() {
+            if (loadingBar) {
+                loadingBar.className = 'done';
+                setTimeout(() => {
+                    loadingBar.className = '';
+                }, 300);
+            }
+        }
+        
+        async function loadPage(url, pushState = true) {
+            startLoading();
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Failed to fetch page');
+                const html = await response.text();
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                
+                // Cập nhật Title
+                document.title = doc.title;
+                
+                // Cập nhật Nội dung content-body
+                const newContent = doc.querySelector('.content-body');
+                if (newContent && mainContent) {
+                    mainContent.innerHTML = newContent.innerHTML;
+                }
+                
+                // Cập nhật Sidebar (để giữ trạng thái class active chính xác)
+                const newSidebar = doc.querySelector('.sidebar');
+                const currentSidebar = document.querySelector('.sidebar');
+                if (newSidebar && currentSidebar) {
+                    currentSidebar.innerHTML = newSidebar.innerHTML;
+                }
+                
+                // Push url vào history
+                if (pushState) {
+                    history.pushState({ url }, '', url);
+                }
+                
+                // Chạy lại các đoạn script trong trang mới nạp (ví dụ Chart.js, CKEditor)
+                if (mainContent) {
+                    const scripts = mainContent.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                        newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                        oldScript.parentNode.replaceChild(newScript, oldScript);
+                    });
+                }
+                
+                stopLoading();
+            } catch (error) {
+                console.error('AJAX Load error, falling back to full page load:', error);
+                stopLoading();
+                window.location.href = url;
+            }
+        }
+        
+        // Chặn sự kiện click trên các link liên kết của Admin
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (!link) return;
+            
+            const url = link.getAttribute('href');
+            const isExternal = link.target === '_blank' || (url && (url.startsWith('http') && !url.includes(window.location.hostname)));
+            const isLogoutOrAction = url && (url.includes('logout') || url.startsWith('javascript:') || url.includes('#') || url === '');
+            
+            if (url && !isExternal && !isLogoutOrAction) {
+                // Chỉ Pjax đối với các link nội bộ thuộc vùng admin
+                const isLocalAdmin = url.includes('/admin') || (url.startsWith('/') && window.location.pathname.startsWith('/admin'));
+                if (isLocalAdmin) {
+                    e.preventDefault();
+                    loadPage(url);
+                }
+            }
+        });
+        
+        // Bắt sự kiện back/forward của trình duyệt
+        window.addEventListener('popstate', function(e) {
+            if (e.state && e.state.url) {
+                loadPage(e.state.url, false);
+            } else {
+                loadPage(window.location.pathname + window.location.search, false);
+            }
+        });
+    });
 </script>
 
 </body>

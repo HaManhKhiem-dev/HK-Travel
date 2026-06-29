@@ -53,6 +53,12 @@ class AdminRoomController extends Controller
     public function update(UpdateRoomRequest $request, $id)
     {
         $room = Room::findOrFail($id);
+        \Illuminate\Support\Facades\Log::info('AdminRoomController@update call:', [
+            'id' => $id,
+            'has_image' => $request->hasFile('image'),
+            'image_file' => $request->file('image') ? $request->file('image')->getClientOriginalName() : 'none',
+            'validated' => $request->validated(),
+        ]);
         $data = $request->validated();
         $data['amenities'] = $data['amenities'] ?? [];
         $data['status'] = $data['status'] ?? 'available';
@@ -64,6 +70,9 @@ class AdminRoomController extends Controller
             }
 
             $data['image'] = $request->file('image')->store('rooms', 'public');
+        } else {
+            // Giữ lại hình ảnh cũ nếu không chọn tải ảnh mới lên
+            unset($data['image']);
         }
 
         $room->update($data);

@@ -18,6 +18,9 @@ class SearchHotelRequest extends BaseFormRequest
             'name' => ['nullable', 'string', 'max:100'],
             'price_range' => ['nullable', 'in:under_1m,1m_3m,over_3m'],
             'sort' => ['nullable', 'in:price_asc,price_desc'],
+            'check_in' => ['nullable', 'date_format:Y-m-d'],
+            'check_out' => ['nullable', 'date_format:Y-m-d'],
+            'guests' => ['nullable', 'integer', 'min:1'],
         ];
     }
 

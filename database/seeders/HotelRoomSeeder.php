@@ -17,7 +17,7 @@ class HotelRoomSeeder extends Seeder
 
         $data = [
             [
-                'name' => 'CMC Grand Plaza Ha Noi',
+                'name' => 'HK Grand Plaza Ha Noi',
                 'address' => 'Trần Duy Hưng, Cầu Giấy, Hà Nội',
                 'phone' => '024 3555 111',
                 'rooms' => [
@@ -26,7 +26,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Boutique Sapa',
+                'name' => 'HK Boutique Sapa',
                 'address' => 'Fansipan, Thị xã Sa Pa, Lào Cai',
                 'phone' => '0214 666 888',
                 'rooms' => [
@@ -35,7 +35,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Ha Long Bay Resort',
+                'name' => 'HK Ha Long Bay Resort',
                 'address' => 'Bãi Cháy, TP. Hạ Long, Quảng Ninh',
                 'phone' => '0203 222 333',
                 'rooms' => [
@@ -43,7 +43,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Emerald Hue',
+                'name' => 'HK Emerald Hue',
                 'address' => 'Lê Lợi, TP. Huế, Thừa Thiên Huế',
                 'phone' => '0234 555 777',
                 'rooms' => [
@@ -51,7 +51,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Riverside Da Nang',
+                'name' => 'HK Riverside Da Nang',
                 'address' => 'Bạch Đằng, Quận Hải Châu, Đà Nẵng',
                 'phone' => '0236 444 999',
                 'rooms' => [
@@ -59,7 +59,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Beach Front Nha Trang',
+                'name' => 'HK Beach Front Nha Trang',
                 'address' => 'Trần Phú, TP. Nha Trang, Khánh Hòa',
                 'phone' => '0258 777 111',
                 'rooms' => [
@@ -67,7 +67,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Pine Hill Da Lat',
+                'name' => 'HK Pine Hill Da Lat',
                 'address' => 'Phù Đổng Thiên Vương, TP. Đà Lạt',
                 'phone' => '0263 333 555',
                 'rooms' => [
@@ -75,7 +75,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Saigon Signature',
+                'name' => 'HK Saigon Signature',
                 'address' => 'Đồng Khởi, Quận 1, TP. HCM',
                 'phone' => '028 2222 4444',
                 'rooms' => [
@@ -83,7 +83,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Can Tho River',
+                'name' => 'HK Can Tho River',
                 'address' => 'Ninh Kiều, TP. Cần Thơ',
                 'phone' => '0292 888 999',
                 'rooms' => [
@@ -91,7 +91,7 @@ class HotelRoomSeeder extends Seeder
                 ]
             ],
             [
-                'name' => 'CMC Phu Quoc Pearl',
+                'name' => 'HK Phu Quoc Pearl',
                 'address' => 'Bãi Trường, Dương Tơ, Phú Quốc',
                 'phone' => '0297 555 444',
                 'rooms' => [

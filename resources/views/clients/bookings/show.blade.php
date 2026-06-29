@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Chi tiết hành trình | CMC Travel')
+@section('title', 'Chi tiết hành trình | HK-Travel')
 
 @section('content')
 @php
@@ -9,7 +9,7 @@
     $image = $room?->image;
     $imageUrl = $image
         ? (\Illuminate\Support\Str::startsWith($image, ['http://', 'https://']) ? $image : asset('storage/' . $image))
-        : 'https://placehold.co/900x560?text=CMC+Travel';
+        : 'https://placehold.co/900x560?text=HK-Travel';
 @endphp
 
 <style>
@@ -143,7 +143,7 @@
             <div>
                 <nav style="--bs-breadcrumb-divider: '·';" aria-label="breadcrumb">
                     <ol class="breadcrumb mb-1">
-                        <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted small">CMC Travel</a></li>
+                        <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted small">HK-Travel</a></li>
                         
                     </ol>
                 </nav>
@@ -183,7 +183,7 @@
                     
                     <div class="card-body p-5">
                         <div class="mb-5">
-                            <h5 class="label-luxury" style="color: var(--luxury-gold)">{{ $hotel?->name ?? 'CMC Premium Resort' }}</h5>
+                            <h5 class="label-luxury" style="color: var(--luxury-gold)">{{ $hotel?->name ?? 'HK Premium Resort' }}</h5>
                             <h1 class="fw-bold text-dark mb-3">{{ $room?->name ?? 'Grand Executive Suite' }}</h1>
                             <p class="text-muted d-flex align-items-center">
                                 <i class="fas fa-map-marker-alt me-2 text-danger"></i> {{ $hotel?->address ?? 'Địa chỉ đang cập nhật' }}

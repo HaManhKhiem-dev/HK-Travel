@@ -1,6 +1,6 @@
 <div id="global-loader" class="luxury-loader">
     <div class="loader-content">
-        <h1 class="brand-name">CMC TRAVEL</h1>
+        <h1 class="brand-name">HK-TRAVEL</h1>
         <div class="loading-line-container">
             <div class="loading-line"></div>
         </div>

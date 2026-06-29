@@ -13,7 +13,7 @@
                     [
                         'img' => 'travel1.jpg', 
                         'title' => 'Chạm tới <span class="text-secondary">Ước mơ</span>',
-                        'desc' => 'CMC Travel là hệ thống đặt phòng Resort hàng đầu Việt Nam. Chúng tôi cam kết mang lại trải nghiệm nghỉ dưỡng 5 sao với mức giá tối ưu nhất.'
+                        'desc' => 'HK-Travel là hệ thống đặt phòng Resort hàng đầu Việt Nam. Chúng tôi cam kết mang lại trải nghiệm nghỉ dưỡng 5 sao với mức giá tối ưu nhất.'
                     ], 
                     [
                         'img' => 'travel2.jpg', 
@@ -69,26 +69,53 @@
         <div class="swiper-button-prev text-white"></div>
         <div class="swiper-pagination"></div>
     </section>
-    {{-- 3. SEARCH BOX NEUMORPHISM ✅ --}}
+    {{-- 3. SEARCH BOX GLASSMORPHISM --}}
 <div class="container position-relative" style="z-index: 100;">
-    <div class="search-wrapper glass-panel mx-auto" style="max-width: 900px;">
+    <div class="search-wrapper glass-panel mx-auto" style="max-width: 1050px;">
         <h5 class="fw-bold mb-3"><i class="fas fa-search me-2 text-primary"></i>Tìm khách sạn giá tốt</h5>
         
-        {{-- 1. Thêm action trỏ đến route danh sách khách sạn --}}
-       <form action="{{ route('client.search') }}" method="GET" class="row g-3 align-items-end">`r`n            @if($errors->has('search'))`r`n                <div class="col-12 text-danger small">{{ $errors->first('search') }}</div>`r`n            @endif
-            <div class="col-lg-7">
+        <form action="{{ route('client.search') }}" method="GET" class="row g-3 align-items-end">
+            @if($errors->has('search'))
+                <div class="col-12 text-danger small">{{ $errors->first('search') }}</div>
+            @endif
+            
+            <input type="hidden" name="check_in" id="check_in_input" value="{{ request('check_in') }}">
+            <input type="hidden" name="check_out" id="check_out_input" value="{{ request('check_out') }}">
+
+            <div class="col-md-4">
                 <label class="small fw-bold text-muted mb-1 text-uppercase">Địa điểm</label>
-                <div class="input-group border rounded-3 p-2">
-                    <span class="input-group-text bg-transparent border-0"><i class="fas fa-map-marker-alt text-primary"></i></span>
-                    
-                    {{-- 2. Quan trọng: Thêm name="search" và value để giữ từ khóa sau khi tìm --}}
+                <div class="search-input-group">
+                    <i class="fas fa-map-marker-alt"></i>
                     <input type="text" name="search" value="{{ request('search') }}" 
-                           class="form-control border-0 @error('search') is-invalid @enderror" 
-                           placeholder="Thành phố, địa danh, khách sạn...">
+                           class="form-control @error('search') is-invalid @enderror" 
+                           placeholder="Vũng Tàu, Hà Nội, Sa Pa...">
                 </div>
             </div>
-            <div class="col-lg-5">
-                <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-bold shadow-sm">
+
+            <div class="col-md-4">
+                <label class="small fw-bold text-muted mb-1 text-uppercase">Thời gian lưu trú</label>
+                <div class="search-input-group">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="text" id="date_range_picker" class="form-control" 
+                           placeholder="Chọn ngày nhận - trả phòng" readonly>
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <label class="small fw-bold text-muted mb-1 text-uppercase">Số khách</label>
+                <div class="search-input-group">
+                    <i class="fas fa-user-friends"></i>
+                    <select name="guests" class="form-select">
+                        <option value="1" {{ request('guests') == 1 ? 'selected' : '' }}>1 khách</option>
+                        <option value="2" {{ request('guests', 2) == 2 ? 'selected' : '' }}>2 khách</option>
+                        <option value="3" {{ request('guests') == 3 ? 'selected' : '' }}>3 khách</option>
+                        <option value="4" {{ request('guests') == 4 ? 'selected' : '' }}>4+ khách</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-search">
                     TÌM NGAY
                 </button>
             </div>
@@ -123,7 +150,7 @@
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
                 <h3 class="fw-bold text-danger border-start border-4 border-danger ps-3">Deal Hot Hôm Nay</h3>
-                <p class="text-muted mb-0">Ưu đãi độc quyền chỉ có tại CMC Travel.</p>
+                <p class="text-muted mb-0">Ưu đãi độc quyền chỉ có tại HK-Travel.</p>
             </div>
             <a href="#" class="btn btn-outline-primary rounded-pill px-4">Xem tất cả <i class="fas fa-arrow-right ms-2"></i></a>
         </div>
@@ -136,7 +163,7 @@
                         <img src="{{ \Illuminate\Support\Str::startsWith($room->image, ['http://', 'https://']) ? $room->image : asset('storage/' . $room->image) }}" 
      class="w-100 transition-transform" 
      style="height: 220px; object-fit: cover;"
-     onerror="this.src='https://placehold.co/600x400?text=CMC+Travel'">
+     onerror="this.src='https://placehold.co/600x400?text=HK-Travel'">
                         <div class="badge-sale">-{{$room->discount}}%</div>
                     </div>
                     <div class="p-3">
@@ -161,6 +188,60 @@
             @endforeach
         </div>
     </section>
+
+    {{-- 3.5 FEATURED HOTELS SWIPER --}}
+    <section class="container py-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h3 class="fw-bold border-start border-4 border-primary ps-3 text-primary" style="font-family: 'Playfair Display', serif;">Khách Sạn & Resort Nổi Bật</h3>
+                <p class="text-muted mb-0">Địa điểm dừng chân lý tưởng cho chuyến đi của bạn.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary rounded-circle swiper-prev-hotel" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-chevron-left"></i></button>
+                <button class="btn btn-outline-primary rounded-circle swiper-next-hotel" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="swiper hotels-swiper pb-4">
+            <div class="swiper-wrapper">
+                @foreach($hotels as $hotel)
+                <div class="swiper-slide h-auto">
+                    <div class="card hotel-card-premium hover-float border-0 bg-white shadow-sm rounded-4 overflow-hidden h-100 d-flex flex-column" style="box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;">
+                        <div class="position-relative overflow-hidden" style="height: 200px;">
+                            @php
+                                $hotelImage = $hotel->rooms->first() 
+                                    ? $hotel->rooms->first()->image 
+                                    : 'https://images.unsplash.com/photo-1566073771259-6a8506099945';
+                                $hotelImageUrl = \Illuminate\Support\Str::startsWith($hotelImage, ['http://', 'https://']) 
+                                    ? $hotelImage 
+                                    : asset('storage/' . $hotelImage);
+                            @endphp
+                            <img src="{{ $hotelImageUrl }}" 
+                                 class="w-100 h-100 object-fit-cover transition-transform" 
+                                 alt="{{ $hotel->name }}"
+                                 onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945'">
+                            <div class="position-absolute" style="top: 15px; left: 15px;">
+                                <span class="badge bg-primary px-3 py-2 rounded-pill small" style="background: var(--primary) !important;">5 <i class="fas fa-star text-warning"></i></span>
+                            </div>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="fw-bold text-dark text-truncate mb-2" style="font-family: 'Playfair Display', serif; font-size: 1.15rem;">{{ $hotel->name }}</h5>
+                            <p class="small text-muted mb-3 flex-grow-1"><i class="fas fa-map-marker-alt me-1 text-primary"></i> {{ $hotel->address ?? 'Chưa cập nhật địa chỉ' }}</p>
+                            @if($hotel->phone)
+                            <p class="small text-muted mb-3"><i class="fas fa-phone-alt me-1 text-primary"></i> {{ $hotel->phone }}</p>
+                            @endif
+                            <div class="pt-3 border-top border-light d-flex justify-content-between align-items-center mt-auto">
+                                <span class="small text-muted" style="font-size: 0.85rem;">Giá từ: <b class="text-danger fs-6">{{ $hotel->rooms->min('price') ? number_format($hotel->rooms->min('price')) . 'đ' : 'Liên hệ' }}</b></span>
+                                <a href="{{ route('hotels.show', $hotel->id) }}" class="btn btn-primary btn-sm rounded-pill px-3" style="background: var(--primary); border: none;">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     {{-- 4. ĐIỂM ĐẾN PHỔ BIẾN ✅ --}}
 <section class="container py-5">
     <div class="text-center mb-5">
@@ -199,7 +280,7 @@
                 <img src="{{ asset('storage/banners/why-choose-us.jpg') }}" class="img-fluid rounded-5 shadow-lg">
             </div>
             <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
-                <h3 class="fw-bold mb-4 mt-4 mt-lg-0">Tại sao nên đặt phòng tại <span class="text-primary">CMC Travel?</span></h3>
+                <h3 class="fw-bold mb-4 mt-4 mt-lg-0">Tại sao nên đặt phòng tại <span class="text-primary">HK-Travel?</span></h3>
                 <div class="d-flex mb-4">
                     <div class="icon-box me-3"><i class="fas fa-shield-alt text-primary fs-3"></i></div>
                     <div>
@@ -228,7 +309,7 @@
 {{-- 6. CẢM NHẬN KHÁCH HÀNG ✅ --}}
 <section class="py-5 bg-light">
         <div class="container">
-            <h3 class="fw-bold text-center mb-5">Khách Hàng Nói Gì Về CMC Travel</h3>
+            <h3 class="fw-bold text-center mb-5">Khách Hàng Nói Gì Về HK-Travel</h3>
             <div class="row g-4">
                 @php
                     $reviews = [
@@ -263,7 +344,7 @@
     <div class="bg-primary p-5 rounded-5 text-center text-white position-relative overflow-hidden shadow-lg">
         <div class="position-relative" style="z-index: 2;">
             <h2 class="fw-bold mb-3 text-white">Nhận Ngay Ưu Đãi 30%</h2>
-            <p class="mb-4 opacity-75">Để lại email để không bỏ lỡ những voucher hot nhất từ CMC Travel.</p>
+            <p class="mb-4 opacity-75">Để lại email để không bỏ lỡ những voucher hot nhất từ HK-Travel.</p>
             <div class="row justify-content-center">
                 <div class="col-md-6">
                     <div class="input-group mb-3 bg-white p-2 rounded-pill">
@@ -301,6 +382,49 @@
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev',
             },
+        });
+
+        // Khởi tạo lịch Flatpickr chọn khoảng ngày nhận - trả phòng
+        flatpickr('#date_range_picker', {
+            mode: "range",
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            locale: "vn",
+            defaultDate: [
+                document.getElementById('check_in_input').value || null,
+                document.getElementById('check_out_input').value || null
+            ],
+            onChange: function(selectedDates, dateStr, instance) {
+                if (selectedDates.length === 2) {
+                    const checkIn = instance.formatDate(selectedDates[0], "Y-m-d");
+                    const checkOut = instance.formatDate(selectedDates[1], "Y-m-d");
+                    document.getElementById('check_in_input').value = checkIn;
+                    document.getElementById('check_out_input').value = checkOut;
+                } else {
+                    document.getElementById('check_in_input').value = "";
+                    document.getElementById('check_out_input').value = "";
+                }
+            }
+        });
+
+        // Khởi tạo Swiper cho danh sách khách sạn nổi bật
+        const hotelsSwiper = new Swiper('.hotels-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 24,
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: '.swiper-next-hotel',
+                prevEl: '.swiper-prev-hotel',
+            },
+            breakpoints: {
+                576: { slidesPerView: 2 },
+                992: { slidesPerView: 3 },
+                1200: { slidesPerView: 4 }
+            }
         });
     });
 </script>

@@ -115,16 +115,15 @@ body::before {
 
 .form-control:focus {
     background: rgba(255, 255, 255, 0.2) !important;
-    border-color: #6e8efb;
+    border-color: #d4af37;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(110, 142, 251, 0.2);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
 }
 
-/* NÚT BẤM (Màu xanh Gradient Travel) */
 .btn-primary {
     width: 100%;
     height: 50px;
-    background: linear-gradient(45deg, #6e8efb, #a777e3); /* Xanh tím Gradient */
+    background: linear-gradient(135deg, #d4af37 0%, #c5a059 100%); /* Gold Champagne Gradient */
     color: white;
     border: none;
     border-radius: 10px;
@@ -132,13 +131,13 @@ body::before {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 0 5px 15px rgba(110, 142, 251, 0.3);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px); /* Bay lên nhẹ */
-    box-shadow: 0 8px 25px rgba(110, 142, 251, 0.5);
-    background: linear-gradient(45deg, #5a76e0, #9666d9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+    background: linear-gradient(135deg, #c5a059 0%, #a37f37 100%);
 }
 
 /* LINK ĐĂNG KÝ (Rõ ràng & Nổi bật) */
@@ -157,7 +156,7 @@ body::before {
 }
 
 .register-link a:hover {
-    color: #a777e3; /* Đổi màu khi hover */
+    color: #d4af37; /* Đổi màu khi hover sang gold */
 }
 /* Điều chỉnh khoảng cách cho form đăng ký gọn hơn */
 .login-box .form-control {
@@ -168,4 +167,81 @@ body::before {
 .form-control:focus {
     transform: translateX(5px); /* Nhích nhẹ sang phải khi chọn vào ô đó */
     background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* =========================================
+   5. LUXURY CUSTOM STYLING (NEW)
+   ========================================= */
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.input-group-luxury {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.form-control-luxury {
+    width: 100%;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px;
+    color: #fff !important;
+    padding: 10px 15px 10px 48px;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    outline: none;
+}
+
+.form-control-luxury::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.form-control-luxury:focus {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2) !important;
+    transform: translateX(3px);
+}
+
+.form-control-luxury:focus + .input-icon,
+.form-control-luxury:focus ~ .input-icon {
+    color: #d4af37;
+}
+
+.is-invalid-luxury {
+    border-color: #ff6b6b !important;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.15) !important;
+}
+
+.btn-primary-luxury {
+    background: linear-gradient(135deg, #d4af37 0%, #00b4d8 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.25) !important;
+}
+
+.btn-primary-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 180, 216, 0.4) !important;
 }

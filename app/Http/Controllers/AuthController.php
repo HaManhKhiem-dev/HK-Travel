@@ -39,12 +39,12 @@ class AuthController extends Controller
         if ($user && $user->status !== 'active' && Hash::check($credentials['password'], $user->password)) {
             return back()
                 ->withInput($request->safe()->except('password'))
-                ->with('error', 'Tai khoan cua ban dang bi khoa.');
+                ->with('error', 'Tài khoản của bạn đang bị khóa.');
         }
 
         return back()
             ->withInput($request->safe()->except('password'))
-            ->with('error', 'Sai email hoac mat khau.');
+            ->with('error', 'Sai email hoặc mật khẩu.');
     }
 
     public function register()
@@ -56,13 +56,17 @@ class AuthController extends Controller
     {
         $validated = $request->validated();
 
-        User::create([
+        $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'role' => 'user',
+            'status' => 'active',
         ]);
 
-        return redirect('/login')->with('success', 'Dang ky thanh cong');
+        Auth::login($user);
+
+        return redirect('/')->with('success', 'Đăng ký và đăng nhập thành công! Chào mừng bạn đến với HK Travel.');
     }
 
     public function logout(Request $request)
